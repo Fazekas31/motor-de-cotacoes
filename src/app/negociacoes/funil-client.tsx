@@ -369,7 +369,7 @@ export function FunilClient({ negociacoesIniciais, bases, defaultBaseId }: Props
       )}
 
       {/* Colunas do Funil */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:overflow-x-auto lg:pb-4">
         {ETAPAS_FUNIL.map((etapa) => {
           const cards = filtrados.filter((i) => i.etapa === etapa.id);
           const ocultoNoMobile = etapaMobile !== "todas" && etapaMobile !== etapa.id;
@@ -377,16 +377,16 @@ export function FunilClient({ negociacoesIniciais, bases, defaultBaseId }: Props
           return (
             <section
               key={etapa.id}
-              className={`rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9]/70 p-3 space-y-3 ${
+              className={`w-full lg:w-[276px] lg:min-w-[276px] lg:shrink-0 2xl:w-auto 2xl:min-w-[248px] 2xl:flex-1 rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9]/70 p-3 space-y-3 ${
                 ocultoNoMobile ? "hidden lg:block" : "block"
               }`}
             >
-              <header className="flex items-center justify-between px-1">
-                <div className="flex items-center gap-2">
-                  <span className={`h-2.5 w-2.5 rounded-full ${etapa.dotClass}`} aria-hidden="true" />
-                  <h2 className="text-sm font-bold text-[#0F172A]">{etapa.label}</h2>
+              <header className="flex items-center justify-between gap-2 px-1">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${etapa.dotClass}`} aria-hidden="true" />
+                  <h2 className="text-sm font-bold text-[#0F172A] whitespace-nowrap">{etapa.label}</h2>
                 </div>
-                <span className="rounded-full bg-white border border-[#E2E8F0] px-2 py-0.5 text-xs font-bold text-[#475569] tabular-nums">
+                <span className="shrink-0 rounded-full bg-white border border-[#E2E8F0] px-2 py-0.5 text-xs font-bold text-[#475569] tabular-nums">
                   {cards.length}
                 </span>
               </header>
@@ -411,7 +411,7 @@ export function FunilClient({ negociacoesIniciais, bases, defaultBaseId }: Props
                     return (
                       <article
                         key={card.id}
-                        className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-sm space-y-3"
+                        className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-sm space-y-3"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
@@ -438,16 +438,16 @@ export function FunilClient({ negociacoesIniciais, bases, defaultBaseId }: Props
                         {/* Última cotação vinculada */}
                         {card.ultima_cotacao ? (
                           <div className="rounded-lg border border-[#DBEAFE] bg-[#EFF6FF]/70 p-2.5 space-y-1.5">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-bold text-[#1D4ED8] tabular-nums">
+                            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
+                              <span className="font-bold text-[#1D4ED8] tabular-nums whitespace-nowrap">
                                 Cotação {formatarNumeroCotacao(card.ultima_cotacao.numero)}
                               </span>
                               {card.ultima_cotacao.status === "ok" ? (
-                                <span className="font-bold text-[#0F172A] tabular-nums">
+                                <span className="font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
                                   {formatarCentavos(card.ultima_cotacao.mensalidade_final_centavos)}
                                 </span>
                               ) : (
-                                <span className="font-semibold text-amber-800">Fora da tabela</span>
+                                <span className="font-semibold text-amber-800 whitespace-nowrap">Fora da tabela</span>
                               )}
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
@@ -535,7 +535,7 @@ export function FunilClient({ negociacoesIniciais, bases, defaultBaseId }: Props
 
                         {/* Controles de Etapa e Ações */}
                         <div className="pt-2 border-t border-[#E2E8F0] space-y-2">
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-2">
                             <select
                               aria-label={`Etapa de ${card.cliente_nome}`}
                               value={card.etapa}
@@ -543,7 +543,7 @@ export function FunilClient({ negociacoesIniciais, bases, defaultBaseId }: Props
                               onChange={(e) =>
                                 void handleMoverEtapa(card.id, e.target.value as EtapaFunilId)
                               }
-                              className="min-h-[34px] flex-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 text-xs font-semibold text-[#1E293B]"
+                              className="min-h-[36px] min-w-0 w-full flex-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 text-xs font-semibold text-[#1E293B]"
                             >
                               {ETAPAS_FUNIL.map((op) => (
                                 <option key={op.id} value={op.id}>
@@ -553,7 +553,7 @@ export function FunilClient({ negociacoesIniciais, bases, defaultBaseId }: Props
                             </select>
                             <Link
                               href={`/negociacoes/nova?negociacaoId=${card.id}`}
-                              className="inline-flex min-h-[34px] items-center rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-xs font-semibold text-[#2563EB] hover:bg-[#EFF6FF]"
+                              className="inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-semibold text-[#2563EB] hover:bg-[#EFF6FF]"
                             >
                               Cotar
                             </Link>
@@ -564,10 +564,10 @@ export function FunilClient({ negociacoesIniciais, bases, defaultBaseId }: Props
                               type="button"
                               disabled={movendoId === card.id}
                               onClick={() => void handleMoverEtapa(card.id, prox)}
-                              className="flex w-full min-h-[32px] items-center justify-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#1E293B] hover:bg-slate-200 cursor-pointer"
+                              className="flex w-full min-h-[34px] items-center justify-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-center text-xs font-semibold text-[#1E293B] hover:bg-slate-200 cursor-pointer"
                             >
                               <span>Avançar para {proxMeta.label}</span>
-                              <ArrowRight size={13} aria-hidden="true" />
+                              <ArrowRight size={13} className="shrink-0" aria-hidden="true" />
                             </button>
                           )}
 
