@@ -79,7 +79,7 @@ export async function atualizarObservacoesAction(
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase
     .from("negociacoes")
-    .update({ observacoes: observacoes.trim() || null })
+    .update({ observacoes: observacoes.trim() })
     .eq("id", idParsed.data);
 
   if (error) {
@@ -109,15 +109,17 @@ export async function criarLeadRapidoAction(
       etapa: "novo_lead",
       cliente_nome: entrada.cliente_nome,
       cliente_celular: entrada.cliente_celular,
-      cliente_email: entrada.cliente_email,
+      cliente_email: entrada.cliente_email ?? "",
+      veiculo_placa: "",
       veiculo_tipo: entrada.veiculo_tipo,
-      veiculo_marca: entrada.veiculo_marca || null,
-      veiculo_modelo: entrada.veiculo_modelo || null,
+      veiculo_marca: entrada.veiculo_marca,
+      veiculo_modelo: entrada.veiculo_modelo,
       veiculo_ano: entrada.veiculo_ano ?? null,
+      veiculo_fipe_centavos: 0,
       veiculo_uf: entrada.veiculo_uf,
       base_id: entrada.base_id,
       vendedor_id: userId,
-      observacoes: entrada.observacoes || null,
+      observacoes: entrada.observacoes,
     })
     .select("id")
     .single();

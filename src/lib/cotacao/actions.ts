@@ -66,8 +66,8 @@ export async function gerarCotacaoAction(rawInput: NovaCotacaoInput): Promise<Ge
     etapa: "cotacao" as const,
     cliente_nome: entrada.cliente_nome,
     cliente_celular: entrada.cliente_celular,
-    cliente_email: entrada.cliente_email ?? null,
-    veiculo_placa: entrada.veiculo_placa || null,
+    cliente_email: entrada.cliente_email ?? "",
+    veiculo_placa: entrada.veiculo_placa || "",
     veiculo_tipo: entrada.veiculo_tipo,
     veiculo_marca: entrada.veiculo_marca,
     veiculo_modelo: entrada.veiculo_modelo,
@@ -75,7 +75,7 @@ export async function gerarCotacaoAction(rawInput: NovaCotacaoInput): Promise<Ge
     veiculo_fipe_centavos: entrada.veiculo_fipe_centavos,
     veiculo_uf: entrada.veiculo_uf,
     base_id: entrada.base_id,
-    observacoes: entrada.observacoes ?? null,
+    observacoes: entrada.observacoes ?? "",
   };
 
   let negociacaoId: string;

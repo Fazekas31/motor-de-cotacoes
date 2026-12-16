@@ -106,12 +106,18 @@ export function formatarDataHoraBr(isoTimestamp: string | null | undefined): str
 }
 
 export function dataHojeSaoPauloIso(): string {
+  return timestampParaIsoSaoPaulo(new Date());
+}
+
+export function timestampParaIsoSaoPaulo(input: Date | string): string {
+  const date = typeof input === "string" ? new Date(input) : input;
+  if (Number.isNaN(date.getTime())) return "";
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Sao_Paulo",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).formatToParts(new Date());
+  }).formatToParts(date);
 
   const year = parts.find((p) => p.type === "year")?.value ?? "2026";
   const month = parts.find((p) => p.type === "month")?.value ?? "01";

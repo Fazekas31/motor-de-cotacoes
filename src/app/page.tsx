@@ -19,6 +19,7 @@ import {
   formatarDataHoraBr,
   formatarNumeroCotacao,
   obterMetaEtapa,
+  timestampParaIsoSaoPaulo,
 } from "@/lib/formatters";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -77,7 +78,11 @@ export default async function HomePage() {
   const finalizadas = negociacoes.filter(
     (n) => n.etapa === "venda" || n.etapa === "perdida",
   );
-  const propostasHoje = cotacoes.filter((c) => c.data_cotacao === hojeIso);
+  const propostasHoje = cotacoes.filter(
+    (c) =>
+      c.data_cotacao === hojeIso ||
+      timestampParaIsoSaoPaulo(c.created_at) === hojeIso,
+  );
   const taxaConversao =
     finalizadas.length > 0 ? Math.round((vendas.length / finalizadas.length) * 100) : 0;
 
